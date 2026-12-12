@@ -1,0 +1,20 @@
+import path from 'path';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { defineConfig } from 'vitest/config';
+
+const srcDir = path.resolve(__dirname, '<%= srcDir %>');
+
+export default defineConfig({
+  plugins: [svelte({ hot: false })],
+  resolve: {
+    conditions: ['browser'],
+    alias: {
+      '<%= projectImportPath %>': path.join(srcDir, '/'),
+    },
+  },
+  test: {
+    dir: srcDir,
+    environment: 'jsdom',
+    include: ['**/*.{test,spec}.ts'],
+  },
+});

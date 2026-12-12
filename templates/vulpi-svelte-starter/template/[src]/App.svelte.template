@@ -1,0 +1,27 @@
+<script lang="ts">
+  import { invoke, isBridgeAvailable } from '@vulpi-apps/api';
+
+  let name = $state('Vulpi');
+  let greeting = $state('');
+
+  async function handleGreet(event: SubmitEvent) {
+    event.preventDefault();
+    if (!isBridgeAvailable()) {
+      greeting = 'Preview mode: Hello, ' + (name || 'Vulpi') + '!';
+      return;
+    }
+    greeting = await invoke<string>('app.greet', name);
+  }
+</script>
+
+<main class="vulpi-svelte">
+  <h1><%= projectName %></h1>
+  <p><%= appTitle %> — Vulpi + Svelte 5 + Vite</p>
+  <form onsubmit={handleGreet}>
+    <input bind:value={name} type="text" aria-label="Greeting target" />
+    <button type="submit">Invoke app.greet</button>
+  </form>
+  {#if greeting}
+    <p role="status">{greeting}</p>
+  {/if}
+</main>

@@ -1,0 +1,27 @@
+# Contributing
+
+Thanks for contributing to **<%= projectName %>**!
+
+## Prerequisites
+
+- Node.js `>= 22.22.0`
+- V compiler (`v`) and system WebView dependencies when building or running the native shell
+
+## Workflow
+
+```sh
+<%= installCommand %>
+<%= runCommand %> lint
+<%= runCommand %> type-check
+<%= runCommand %> test
+<%= runCommand %> build
+```
+
+When running native V checks:
+
+```sh
+v install
+<%= runCommand %> vulpi:check
+```
+
+See [docs/PROJECT_STRUCTURE.md](./docs/PROJECT_STRUCTURE.md) and [docs/IPC_AND_CAPABILITIES.md](./docs/IPC_AND_CAPABILITIES.md) before adding new IPC commands or capabilities.

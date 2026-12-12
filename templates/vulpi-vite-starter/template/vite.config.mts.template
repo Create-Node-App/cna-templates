@@ -1,0 +1,24 @@
+import { defineConfig } from 'vite';
+import path from 'path';
+import react from '@vitejs/plugin-react';
+import { vulpiVitePlugin } from '@vulpi-apps/vite-plugin';
+import { viteExtensionPlugins } from './vite.extensions';
+
+const root = path.resolve(__dirname, '<%= srcDir %>');
+
+export default defineConfig({
+  plugins: [...viteExtensionPlugins, react(), vulpiVitePlugin()],
+  resolve: {
+    alias: {
+      '<%= projectImportPath %>': root + '/',
+    },
+  },
+  build: {
+    cssMinify: false,
+    rolldownOptions: {
+      onLog(_level: string, log: { message?: string }) {
+        if (log.message && log.message.includes('unintended')) return;
+      },
+    },
+  },
+});

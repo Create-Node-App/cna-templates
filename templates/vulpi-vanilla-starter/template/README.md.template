@@ -1,0 +1,18 @@
+# <%= projectName %>
+
+Cross-platform native desktop application generated with [create-awesome-node-app](https://www.npmjs.com/package/create-awesome-node-app) using the **Vulpi Vanilla TS Starter** (`vulpi-vanilla-starter`).
+
+## Quickstart
+
+```sh
+<%= installCommand %>
+<%= runCommand %> dev
+```
+
+## Documentation
+
+- [Documentation Index](./docs/README.md)
+- [Project Structure](./docs/PROJECT_STRUCTURE.md)
+- [Project Configuration](./docs/PROJECT_CONFIGURATION.md)
+- [IPC & Capabilities](./docs/IPC_AND_CAPABILITIES.md)
+- [Contributing](./CONTRIBUTING.md)

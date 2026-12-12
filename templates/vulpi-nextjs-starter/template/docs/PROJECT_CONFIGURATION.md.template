@@ -1,0 +1,5 @@
+# Project Configuration
+
+## `next.config.mjs` & `vulpi.config.json`
+
+`next.config.mjs` configures `output: 'export'` and `images: { unoptimized: true }` so `npm run build` outputs a static bundle to `out/`, which `vulpi.config.json` (`"distDir": "out"`) serves via `vulpi://app/`.

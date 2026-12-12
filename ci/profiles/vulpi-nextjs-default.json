@@ -1,0 +1,6 @@
+{
+  "id": "vulpi-nextjs-default",
+  "description": "Vulpi Next.js static export desktop app with Husky + lint-staged",
+  "templateDir": "vulpi-nextjs-starter",
+  "addons": ["husky-lint-staged"]
+}

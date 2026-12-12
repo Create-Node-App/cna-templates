@@ -1,0 +1,36 @@
+{
+  "app_id": "dev.vulpi.<%= projectName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'app' %>",
+  "name": "<%= projectName %>",
+  "version": "0.1.0",
+  "entry": "main.v",
+  "distDir": "dist",
+  "devUrl": "http://127.0.0.1:5173",
+  "windows": [
+    {
+      "id": "main",
+      "title": "<%= appTitle %>",
+      "width": <%= Number(windowWidth) || 1024 %>,
+      "height": <%= Number(windowHeight) || 720 %>,
+      "url": "vulpi://app/index.html",
+      "origins": ["vulpi://app", "http://127.0.0.1:5173"]
+    }
+  ],
+  "allow": [
+    {
+      "window": "main",
+      "command": "app.greet",
+      "origins": ["vulpi://app", "http://127.0.0.1:5173"]
+    },
+    {
+      "window": "main",
+      "command": "os.info",
+      "origins": ["vulpi://app", "http://127.0.0.1:5173"]
+    }
+  ],
+  "remote": {
+    "allow_remote": false,
+    "allow_insecure_http": false,
+    "navigation_allowlist": [],
+    "csp": "default-src 'self' vulpi:; script-src 'self' vulpi:; style-src 'self' 'unsafe-inline' vulpi:; img-src 'self' data: vulpi:;"
+  }
+}

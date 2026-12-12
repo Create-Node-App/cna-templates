@@ -1,0 +1,16 @@
+# Project Structure
+
+```text
+<%= projectName %>/
+├── v.mod                  # V module manifest pinning vulpi
+├── vulpi.config.json      # Window, asset dir, CSP, and capability manifest
+├── main.v                 # Native Vulpi WebviewBackend entrypoint + build_app seam
+├── main_test.v            # Headless V tests using runtime.MockBackend
+├── package.json           # @vulpi-apps/{api,cli,vite-plugin,test} + Vite/Vitest scripts
+├── vite.config.mts        # Vite config wired with vulpiVitePlugin()
+├── vitest.config.ts       # Vitest + jsdom configuration
+└── <%= srcDir %>/         # Zero-framework TypeScript UI
+    ├── app.ts
+    ├── app.test.ts        # Frontend tests using @vulpi-apps/test MockBridge
+    └── main.ts
+```

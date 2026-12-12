@@ -1,0 +1,48 @@
+# <%= projectName %>
+
+Cross-platform native desktop application generated with [create-awesome-node-app](https://www.npmjs.com/package/create-awesome-node-app) using the **Vulpi Vite Starter** (`vulpi-starter`).
+
+## Features
+
+- **Native System WebView** — Renders through WebKitGTK (Linux), WKWebView (macOS), and WebView2 (Windows) via `vulpi.runtime.WebviewBackend`.
+- **React 19 + TypeScript + Vite** — Fast frontend HMR wired with `@vulpi-apps/vite-plugin` and `vite.extensions.ts`.
+- **Typed IPC & Deny-by-Default Security** — Declarative grants in `vulpi.config.json`, verified in both `main.v` and `main_test.v`.
+- **Headless Test Seams** — Run `npm test` (Vitest + `@vulpi-apps/test` `MockBridge`) and `npm run vulpi:check` (`v fmt -verify` + `v test` on `runtime.MockBackend`).
+
+## Quickstart
+
+```sh
+<%= installCommand %>
+<%= runCommand %> dev
+```
+
+To launch or build the native desktop shell (requires V toolchain and `v install` for `v.mod` dependencies):
+
+```sh
+v install
+<%= runCommand %> vulpi:check
+<%= runCommand %> vulpi:build
+<%= runCommand %> vulpi:dev
+```
+
+## Scripts
+
+| `<%= runCommand %> <script>` | Description |
+| --- | --- |
+| `dev` | Start Vite frontend dev server |
+| `vulpi:dev` | Build and launch the native Vulpi desktop window |
+| `build` | Type-check and build frontend assets to `dist/` |
+| `vulpi:build` | Build frontend assets and compile the native binary |
+| `vulpi:check` | Run `v fmt -verify` and `v test` (`MockBackend`) |
+| `vulpi:bundle` | Package the desktop bundle into `target/bundle` |
+| `test` | Run Vitest unit & mock-bridge tests |
+| `lint` | Run ESLint across TypeScript/React sources |
+| `type-check` | Run `tsc --noEmit` |
+
+## Documentation
+
+- [Documentation Index](./docs/README.md)
+- [Project Structure](./docs/PROJECT_STRUCTURE.md)
+- [Project Configuration](./docs/PROJECT_CONFIGURATION.md)
+- [IPC & Capabilities](./docs/IPC_AND_CAPABILITIES.md)
+- [Contributing](./CONTRIBUTING.md)

@@ -1,0 +1,9 @@
+{
+  "id": "vulpi-starter-default",
+  "description": "Default Vulpi desktop app: React + Vite + TypeScript with Zustand + Vitest",
+  "templateDir": "vulpi-vite-starter",
+  "addons": [
+    "zustand",
+    "vitest-react-testing-library"
+  ]
+}
