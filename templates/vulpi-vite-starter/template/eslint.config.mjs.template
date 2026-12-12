@@ -22,6 +22,7 @@ export default [
       '.prettierrc.js',
       'postcss.config.js',
       'tailwind.config.js',
+      'commitlint.config.ts',
     ],
   },
   {
