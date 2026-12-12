@@ -11,6 +11,11 @@ const PROFILES_DIR = path.join(REPO_ROOT, 'ci', 'profiles');
 const CANONICAL_TEMPLATE_BY_TYPE = {
   react: 'react-vite-starter',
   vulpi: 'vulpi-vite-starter',
+  'vulpi-vanilla': 'vulpi-vanilla-starter',
+  'vulpi-vue': 'vulpi-vue-starter',
+  'vulpi-svelte': 'vulpi-svelte-starter',
+  'vulpi-solid': 'vulpi-solid-starter',
+  'vulpi-nextjs': 'vulpi-nextjs-starter',
   nextjs: 'nextjs-starter',
   'nestjs-backend': 'nestjs-starter',
   monorepo: 'turborepo-starter',

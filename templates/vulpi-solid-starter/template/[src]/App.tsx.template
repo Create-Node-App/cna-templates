@@ -1,0 +1,35 @@
+import { createSignal } from 'solid-js';
+import { invoke, isBridgeAvailable } from '@vulpi-apps/api';
+
+const App = () => {
+  const [name, setName] = createSignal('Vulpi');
+  const [greeting, setGreeting] = createSignal('');
+
+  const handleGreet = async (event: Event) => {
+    event.preventDefault();
+    if (!isBridgeAvailable()) {
+      setGreeting('Preview mode: Hello, ' + (name() || 'Vulpi') + '!');
+      return;
+    }
+    setGreeting(await invoke<string>('app.greet', name()));
+  };
+
+  return (
+    <main class="vulpi-solid">
+      <h1><%= projectName %></h1>
+      <p><%= appTitle %> — Vulpi + SolidJS + Vite</p>
+      <form onSubmit={handleGreet}>
+        <input
+          value={name()}
+          onInput={(e) => setName(e.currentTarget.value)}
+          type="text"
+          aria-label="Greeting target"
+        />
+        <button type="submit">Invoke app.greet</button>
+      </form>
+      {greeting() && <p role="status">{greeting()}</p>}
+    </main>
+  );
+};
+
+export default App;

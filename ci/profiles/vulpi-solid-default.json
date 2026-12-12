@@ -1,0 +1,6 @@
+{
+  "id": "vulpi-solid-default",
+  "description": "Vulpi SolidJS desktop app with Husky + lint-staged",
+  "templateDir": "vulpi-solid-starter",
+  "addons": ["husky-lint-staged"]
+}

@@ -285,6 +285,91 @@
         "V",
         "WebView"
       ]
+    },
+    {
+      "name": "Vulpi Vanilla TS Starter",
+      "slug": "vulpi-vanilla-starter",
+      "description": "Minimal cross-platform Vulpi desktop starter in pure TypeScript + Vite with zero UI framework overhead, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vanilla-starter",
+      "type": "vulpi-vanilla",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Vanilla",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Vue Starter",
+      "slug": "vulpi-vue-starter",
+      "description": "Cross-platform Vulpi desktop starter with Vue 3, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vue-starter",
+      "type": "vulpi-vue",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Vue",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Svelte Starter",
+      "slug": "vulpi-svelte-starter",
+      "description": "Cross-platform Vulpi desktop starter with Svelte 5, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-svelte-starter",
+      "type": "vulpi-svelte",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Svelte",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Solid Starter",
+      "slug": "vulpi-solid-starter",
+      "description": "Cross-platform Vulpi desktop starter with SolidJS, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-solid-starter",
+      "type": "vulpi-solid",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "SolidJS",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Next.js Static Starter",
+      "slug": "vulpi-nextjs-starter",
+      "description": "Cross-platform Vulpi desktop starter with Next.js static export (`output: 'export'`), typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-nextjs-starter",
+      "type": "vulpi-nextjs",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Next.js",
+        "Static Export",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
     }
   ],
   "extensions": [
@@ -296,6 +381,11 @@
       "type": [
         "react",
         "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "monorepo",
         "nestjs-backend",
@@ -339,6 +429,11 @@
       "type": [
         "react",
         "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "webdriverio",
         "nestjs-backend",
@@ -380,6 +475,11 @@
       "type": [
         "react",
         "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "monorepo",
         "webdriverio",

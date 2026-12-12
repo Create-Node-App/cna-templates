@@ -1,0 +1,34 @@
+{
+  "customOptions": [
+    {
+      "name": "srcDir",
+      "type": "text",
+      "message": "Subdirectory to put all source content (e.g., `src`, `app`). Leave blank to use the root directory.",
+      "initial": "src"
+    },
+    {
+      "name": "projectImportPath",
+      "type": "text",
+      "message": "Import alias to use for the project, e.g., `@/`",
+      "initial": "@/"
+    },
+    {
+      "name": "appTitle",
+      "type": "text",
+      "message": "Native desktop window title",
+      "initial": "Vulpi Desktop App"
+    },
+    {
+      "name": "windowWidth",
+      "type": "text",
+      "message": "Initial window width in pixels",
+      "initial": "1024"
+    },
+    {
+      "name": "windowHeight",
+      "type": "text",
+      "message": "Initial window height in pixels",
+      "initial": "720"
+    }
+  ]
+}

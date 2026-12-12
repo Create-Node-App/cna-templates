@@ -1,0 +1,47 @@
+{
+  "name": "vulpi-svelte-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Vulpi Svelte 5 Desktop App created by create-awesome-node-app",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "vulpi:dev": "vulpi dev",
+    "build": "svelte-check --tsconfig ./tsconfig.json && vite build",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "vulpi check",
+    "vulpi:bundle": "vulpi bundle",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "prettier --ignore-path .gitignore --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0",
+    "svelte": "^5.46.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "@types/node": "^26.1.0",
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/test": "^0.14.0",
+    "@vulpi-apps/vite-plugin": "^0.14.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-svelte": "^3.24.0",
+    "globals": "^17.7.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.9.4",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.1",
+    "vite": "^8.1.3",
+    "vitest": "^5.0.0"
+  }
+}

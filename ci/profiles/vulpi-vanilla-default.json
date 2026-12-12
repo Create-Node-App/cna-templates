@@ -1,0 +1,6 @@
+{
+  "id": "vulpi-vanilla-default",
+  "description": "Vulpi Vanilla TypeScript desktop app with Husky + lint-staged",
+  "templateDir": "vulpi-vanilla-starter",
+  "addons": ["husky-lint-staged"]
+}

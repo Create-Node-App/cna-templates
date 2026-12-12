@@ -1,0 +1,7 @@
+Module {
+	name: '<%= projectName.toLowerCase().replace(/[^a-z0-9_]/g, "_") %>'
+	description: 'Vulpi desktop application scaffolded by create-awesome-node-app'
+	version: '0.1.0'
+	license: 'MIT'
+	dependencies: ['https://github.com/vulpi-apps/vulpi@v0.14.0']
+}
