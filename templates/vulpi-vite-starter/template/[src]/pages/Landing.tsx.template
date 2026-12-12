@@ -1,0 +1,168 @@
+import React, { useState } from 'react';
+import { invoke, isBridgeAvailable } from '@vulpi-apps/api';
+import './Landing.css';
+
+interface OsInfoPayload {
+  os_name?: string;
+  arch?: string;
+  cpu_cores?: number;
+}
+
+const features = [
+  {
+    icon: '🦊',
+    title: 'Native System WebView',
+    description: 'Uses WebKitGTK, WKWebView, and WebView2 directly — tiny binaries with zero Chromium bloat.',
+  },
+  {
+    icon: '🔒',
+    title: 'Deny-by-Default Capabilities',
+    description: 'Every IPC command and origin is declared in vulpi.config.json and verified on the native side.',
+  },
+  {
+    icon: '⚡',
+    title: 'Typed V ↔ TS Bridge',
+    description: 'Invoke native V commands from React using @vulpi-apps/api and test headlessly with @vulpi-apps/test.',
+  },
+  {
+    icon: '🧪',
+    title: 'Dual Test Seams',
+    description: 'Run Vitest + MockBridge in Node and v test with runtime.MockBackend without a display server.',
+  },
+];
+
+const docs = [
+  { label: 'Project overview', href: '/docs/README.md' },
+  { label: 'Project structure', href: '/docs/PROJECT_STRUCTURE.md' },
+  { label: 'Configuration', href: '/docs/PROJECT_CONFIGURATION.md' },
+  { label: 'IPC & capabilities', href: '/docs/IPC_AND_CAPABILITIES.md' },
+];
+
+const Landing = () => {
+  const [name, setName] = useState('Vulpi');
+  const [greeting, setGreeting] = useState<string | null>(null);
+  const [osSummary, setOsSummary] = useState<string | null>(null);
+  const [statusError, setStatusError] = useState<string | null>(null);
+
+  const handleGreet = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatusError(null);
+    if (!isBridgeAvailable()) {
+      setGreeting('Preview mode: Hello, ' + (name || 'Vulpi') + '! Run `npm run vulpi:dev` for native IPC.');
+      return;
+    }
+    try {
+      const response = await invoke<string>('app.greet', name);
+      setGreeting(response);
+    } catch (err) {
+      setStatusError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleInspectHost = async () => {
+    setStatusError(null);
+    if (!isBridgeAvailable()) {
+      setOsSummary('Preview mode: host OS metadata is available inside the native Vulpi window.');
+      return;
+    }
+    try {
+      const raw = await invoke<string | OsInfoPayload>('os.info');
+      const parsed: OsInfoPayload = typeof raw === 'string' ? (JSON.parse(raw) as OsInfoPayload) : raw;
+      const osName = parsed.os_name ?? 'unknown';
+      const arch = parsed.arch ?? 'unknown';
+      const cores = String(parsed.cpu_cores ?? 1);
+      setOsSummary(osName + ' (' + arch + ', ' + cores + ' cores)');
+    } catch (err) {
+      setStatusError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  return (
+    <div className="vulpi-landing">
+      <header className="vulpi-landing__header">
+        <img src="/logo.svg" alt="Vulpi Desktop App" className="vulpi-landing__logo" width="40" height="40" />
+        <span className="vulpi-landing__brand"><%= appTitle %></span>
+      </header>
+
+      <main className="vulpi-landing__main">
+        <section className="vulpi-landing__hero">
+          <span className="vulpi-landing__eyebrow">Vulpi + React + Vite</span>
+          <h1 className="vulpi-landing__title"><%= projectName %></h1>
+          <p className="vulpi-landing__lead">
+            Cross-platform native desktop starter powered by Vulpi, React 19, and typed V IPC.
+          </p>
+
+          <form className="vulpi-landing__ipc-form" onSubmit={handleGreet}>
+            <label htmlFor="vulpi-name-input" className="vulpi-landing__label">
+              Native greeting target
+            </label>
+            <div className="vulpi-landing__controls">
+              <input
+                id="vulpi-name-input"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="vulpi-landing__input"
+              />
+              <button type="submit" className="vulpi-landing__button vulpi-landing__button--primary">
+                Invoke app.greet
+              </button>
+              <button
+                type="button"
+                onClick={handleInspectHost}
+                className="vulpi-landing__button vulpi-landing__button--secondary"
+              >
+                Inspect Host OS
+              </button>
+            </div>
+          </form>
+
+          {greeting && (
+            <p className="vulpi-landing__result" role="status">
+              {greeting}
+            </p>
+          )}
+          {osSummary && (
+            <p className="vulpi-landing__result" role="status">
+              Host: {osSummary}
+            </p>
+          )}
+          {statusError && (
+            <p className="vulpi-landing__error" role="alert">
+              {statusError}
+            </p>
+          )}
+        </section>
+
+        <section className="vulpi-landing__features">
+          <h2 className="vulpi-landing__section-title">Desktop Architecture</h2>
+          <div className="vulpi-landing__grid">
+            {features.map((feature) => (
+              <article key={feature.title} className="vulpi-landing__card">
+                <span className="vulpi-landing__card-icon" aria-hidden="true">
+                  {feature.icon}
+                </span>
+                <h3 className="vulpi-landing__card-title">{feature.title}</h3>
+                <p className="vulpi-landing__card-text">{feature.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="vulpi-landing__docs">
+          <h2 className="vulpi-landing__section-title">Documentation</h2>
+          <nav className="vulpi-landing__doc-list" aria-label="Documentation">
+            {docs.map((doc) => (
+              <a key={doc.label} href={doc.href} className="vulpi-landing__doc-link">
+                <span>{doc.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export default Landing;

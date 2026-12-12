@@ -10,6 +10,7 @@ const PROFILES_DIR = path.join(REPO_ROOT, 'ci', 'profiles');
 /** Canonical template directory per extension `type`. */
 const CANONICAL_TEMPLATE_BY_TYPE = {
   react: 'react-vite-starter',
+  vulpi: 'vulpi-vite-starter',
   nextjs: 'nextjs-starter',
   'nestjs-backend': 'nestjs-starter',
   monorepo: 'turborepo-starter',

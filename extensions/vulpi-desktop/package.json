@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "vulpi:dev": "vulpi dev",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "vulpi check",
+    "vulpi:bundle": "vulpi bundle"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0"
+  },
+  "devDependencies": {
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/vite-plugin": "^0.14.0"
+  }
+}

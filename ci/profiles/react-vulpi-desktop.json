@@ -1,0 +1,10 @@
+{
+  "id": "react-vulpi-desktop",
+  "description": "React Vite SPA extended with Vulpi Desktop shell, Tailwind CSS, and Zustand",
+  "templateDir": "react-vite-starter",
+  "addons": [
+    "vulpi-desktop",
+    "tailwind-css",
+    "zustand"
+  ]
+}
