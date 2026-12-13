@@ -1,0 +1,7 @@
+import '<%= projectImportPath %>theme';
+
+import Landing from '<%= projectImportPath %>pages/Landing';
+
+const App = () => <Landing />;
+
+export default App;

@@ -1,0 +1,23 @@
+# AGENTS.md — AI Assistant Guide
+
+Human contributors: see [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/](./docs/README.md).
+
+## Authoritative References
+
+| Topic | Path |
+| --- | --- |
+| Project structure | `docs/PROJECT_STRUCTURE.md` |
+| Configuration & window manifest | `docs/PROJECT_CONFIGURATION.md` |
+| IPC & capability security | `docs/IPC_AND_CAPABILITIES.md` |
+
+## Key Commands
+
+- `npm run lint` / `npm run type-check` / `npm test` — Frontend verification
+- `npm run build` — Frontend production bundle (`dist/`)
+- `npm run vulpi:check` — V formatting + `runtime.MockBackend` tests
+
+## Guardrails
+
+- Keep capabilities deny-by-default in `vulpi.config.json` and `main.v`.
+- Keep `build_app(backend runtime.Backend, ...)` testable headlessly with `runtime.MockBackend` in `main_test.v`.
+- Never bypass TypeScript strict checks or capability assertions.

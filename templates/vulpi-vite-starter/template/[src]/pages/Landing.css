@@ -1,0 +1,167 @@
+.vulpi-landing {
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #18181b;
+  background: linear-gradient(180deg, #fffaf3 0%, #ffffff 48%, #f4f4f5 100%);
+}
+
+.vulpi-landing__header {
+  max-width: 960px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vulpi-landing__brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.vulpi-landing__main {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.vulpi-landing__eyebrow {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.vulpi-landing__title {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+.vulpi-landing__lead {
+  margin: 0 0 1.5rem;
+  color: #52525b;
+  max-width: 60ch;
+}
+
+.vulpi-landing__ipc-form {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+}
+
+.vulpi-landing__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vulpi-landing__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.vulpi-landing__input {
+  flex: 1 1 200px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.vulpi-landing__button {
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vulpi-landing__button--primary {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.vulpi-landing__button--secondary {
+  background: #f4f4f5;
+  color: #18181b;
+  border-color: #d4d4d8;
+}
+
+.vulpi-landing__result {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 500;
+}
+
+.vulpi-landing__error {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 500;
+}
+
+.vulpi-landing__section-title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.vulpi-landing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.vulpi-landing__card {
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+}
+
+.vulpi-landing__card-icon {
+  font-size: 1.5rem;
+}
+
+.vulpi-landing__card-title {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1rem;
+}
+
+.vulpi-landing__card-text {
+  margin: 0;
+  color: #52525b;
+  font-size: 0.92rem;
+}
+
+.vulpi-landing__doc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.vulpi-landing__doc-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  text-decoration: none;
+  font-weight: 500;
+}

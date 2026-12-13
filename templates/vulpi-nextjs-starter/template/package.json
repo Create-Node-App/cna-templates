@@ -1,0 +1,50 @@
+{
+  "name": "vulpi-nextjs-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Vulpi Next.js Static Export Desktop App created by create-awesome-node-app",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "vulpi:dev": "vulpi dev",
+    "build": "next build",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "vulpi check",
+    "vulpi:bundle": "vulpi bundle",
+    "test": "vitest run",
+    "format": "prettier --ignore-path .gitignore --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0",
+    "next": "^16.3.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@next/eslint-plugin-next": "^16.3.0",
+    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^26.1.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/test": "^0.14.0",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.3.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "globals": "^17.7.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.9.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.1",
+    "vitest": "^5.0.0"
+  }
+}

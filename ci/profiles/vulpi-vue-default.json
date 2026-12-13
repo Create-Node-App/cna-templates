@@ -1,0 +1,6 @@
+{
+  "id": "vulpi-vue-default",
+  "description": "Vulpi Vue 3 desktop app with Husky + lint-staged",
+  "templateDir": "vulpi-vue-starter",
+  "addons": ["husky-lint-staged"]
+}
