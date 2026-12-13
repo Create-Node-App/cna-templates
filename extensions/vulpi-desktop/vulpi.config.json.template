@@ -1,4 +1,5 @@
 {
+  "$schema": "https://vulpi-apps.github.io/schemas/v1/vulpi.config.schema.json",
   "app_id": "dev.vulpi.<%= projectName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'app' %>",
   "name": "<%= projectName %>",
   "version": "0.1.0",
