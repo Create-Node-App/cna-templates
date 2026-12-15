@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "vulpi:doctor": "vulpi doctor",
     "vulpi:dev": "vulpi dev",
     "build": "next build",
-    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:build": "npm run build && vulpi build --profile release",
     "vulpi:check": "vulpi check",
     "vulpi:bundle": "vulpi bundle",
     "test": "vitest run",
@@ -20,7 +21,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.14.0",
+    "@vulpi-apps/api": "^0.16.10",
     "next": "^16.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
@@ -34,8 +35,8 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
-    "@vulpi-apps/cli": "^0.14.0",
-    "@vulpi-apps/test": "^0.14.0",
+    "@vulpi-apps/cli": "^0.16.10",
+    "@vulpi-apps/test": "^0.16.10",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.3.0",
     "eslint-config-prettier": "^10.1.8",

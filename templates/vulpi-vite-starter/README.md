@@ -12,12 +12,18 @@
 | Lint / Format | ESLint + Prettier + markdownlint |
 | Tests | Vitest + React Testing Library (`App.test.tsx`) + V `MockBackend` (`main_test.v`) |
 
-## Scaffold
+## Scaffold & Quickstart
 
 ```bash
 npx create-awesome-node-app my-desktop-app --template vulpi-starter
 # directory is templates/vulpi-vite-starter — public slug is vulpi-starter
+cd my-desktop-app
+npm install
+npx vulpi doctor
+npm run dev
 ```
+
+`@vulpi-apps/cli` is included in `devDependencies`, so no global `vulpi` install is required. `npx vulpi doctor` and `npx vulpi check` run out of the box without V installed; `doctor` checks whether **V `0.5.3+`** and OS WebView headers are ready for `npx vulpi dev` and `npx vulpi build --profile release`.
 
 ## Key features
 

@@ -4,10 +4,16 @@ Cross-platform native desktop application generated with [create-awesome-node-ap
 
 ## Quickstart
 
+`@vulpi-apps/cli` is installed in `devDependencies`, so no global `vulpi` binary is required:
+
 ```sh
 <%= installCommand %>
+npx vulpi doctor
 <%= runCommand %> dev
+npx vulpi build --profile release
 ```
+
+`npx vulpi doctor` and `npx vulpi check` run out of the box without V installed and check whether **V `0.5.3+`** and OS WebView headers are ready for native builds.
 
 ## Documentation
 
