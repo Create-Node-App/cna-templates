@@ -28,6 +28,7 @@ npm run dev
 ## Key features
 
 - Native system-webview desktop host (`main.v`) with `build_app` test seam (`main_test.v` on `runtime.MockBackend`)
+- Mobile packaging & QR dev support (`vulpi.config.json` `mobile` block + `dev:android`, `dev:ios`, `build:android`, `build:ios`, `build:ios-sim` scripts for Vulpi `0.17.0+`)
 - Declarative deny-by-default capability manifest (`vulpi.config.json`)
 - `@vulpi-apps/vite-plugin` integration with `vite.extensions.ts` hook for composable styling & UI addons
 - Composable with Tailwind CSS, shadcn/ui, Zustand, Jotai, Vitest, GitHub Setup, Husky, and DevContainer
