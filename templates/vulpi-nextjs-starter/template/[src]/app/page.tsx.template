@@ -1,0 +1,30 @@
+'use client';
+
+import React, { useState } from 'react';
+import { invoke, isBridgeAvailable } from '@vulpi-apps/api';
+
+export default function HomePage() {
+  const [name, setName] = useState('Vulpi');
+  const [greeting, setGreeting] = useState('');
+
+  const handleGreet = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!isBridgeAvailable()) {
+      setGreeting('Preview mode: Hello, ' + (name || 'Vulpi') + '!');
+      return;
+    }
+    setGreeting(await invoke<string>('app.greet', name));
+  };
+
+  return (
+    <main className="vulpi-nextjs">
+      <h1><%= projectName %></h1>
+      <p><%= appTitle %> — Vulpi + Next.js Static Export</p>
+      <form onSubmit={handleGreet}>
+        <input value={name} onChange={(e) => setName(e.target.value)} type="text" aria-label="Greeting target" />
+        <button type="submit">Invoke app.greet</button>
+      </form>
+      {greeting && <p role="status">{greeting}</p>}
+    </main>
+  );
+}

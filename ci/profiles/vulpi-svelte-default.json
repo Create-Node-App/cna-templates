@@ -1,0 +1,6 @@
+{
+  "id": "vulpi-svelte-default",
+  "description": "Vulpi Svelte 5 desktop app with Husky + lint-staged",
+  "templateDir": "vulpi-svelte-starter",
+  "addons": ["husky-lint-staged"]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "vulpi-vite-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Vulpi Desktop App created by create-awesome-node-app",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "vulpi:dev": "vulpi dev",
+    "build": "tsc && vite build",
+    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:check": "vulpi check",
+    "vulpi:bundle": "vulpi bundle",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "prettier --ignore-path .gitignore --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vulpi-apps/api": "^0.14.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^26.1.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@vulpi-apps/cli": "^0.14.0",
+    "@vulpi-apps/test": "^0.14.0",
+    "@vulpi-apps/vite-plugin": "^0.14.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.7.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.9.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.1",
+    "vite": "^8.1.3",
+    "vitest": "^5.0.0"
+  }
+}

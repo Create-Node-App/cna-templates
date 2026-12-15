@@ -1,0 +1,20 @@
+import path from 'path';
+import solid from 'vite-plugin-solid';
+import { defineConfig } from 'vitest/config';
+
+const srcDir = path.resolve(__dirname, '<%= srcDir %>');
+
+export default defineConfig({
+  plugins: [solid()],
+  resolve: {
+    conditions: ['development', 'browser'],
+    alias: {
+      '<%= projectImportPath %>': path.join(srcDir, '/'),
+    },
+  },
+  test: {
+    dir: srcDir,
+    environment: 'jsdom',
+    include: ['**/*.{test,spec}.{ts,tsx}'],
+  },
+});
