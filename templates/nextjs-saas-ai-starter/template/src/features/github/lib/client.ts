@@ -31,7 +31,7 @@ export class GitHubClient {
     const { data: user } = await this.octokit.rest.users.getAuthenticated();
     return {
       login: user.login,
-      id: user.id,
+      id: Number(user.id),
       name: user.name ?? null,
       email: user.email ?? null,
       avatar_url: user.avatar_url,
@@ -66,7 +66,7 @@ export class GitHubClient {
     const { data: user } = await this.octokit.rest.users.getByUsername({ username });
     return {
       login: user.login,
-      id: user.id,
+      id: Number(user.id),
       name: user.name ?? null,
       email: user.email ?? null,
       avatar_url: user.avatar_url,
@@ -108,7 +108,7 @@ export class GitHubClient {
       for (const member of response.data) {
         members.push({
           login: member.login,
-          id: member.id,
+          id: Number(member.id),
           avatar_url: member.avatar_url,
         });
       }
