@@ -26,7 +26,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.16.10",
+    "@vulpi-apps/api": "^0.17.0",
     "next": "^16.3.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
@@ -40,8 +40,8 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
-    "@vulpi-apps/cli": "^0.16.10",
-    "@vulpi-apps/test": "^0.16.10",
+    "@vulpi-apps/cli": "^0.17.0",
+    "@vulpi-apps/test": "^0.17.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.3.0",
     "eslint-config-prettier": "^10.1.8",
