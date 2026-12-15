@@ -1,0 +1,15 @@
+import { defineConfig } from 'vite';
+import path from 'path';
+import solid from 'vite-plugin-solid';
+import { vulpiVitePlugin } from '@vulpi-apps/vite-plugin';
+
+const root = path.resolve(__dirname, '<%= srcDir %>');
+
+export default defineConfig({
+  plugins: [solid(), vulpiVitePlugin()],
+  resolve: {
+    alias: {
+      '<%= projectImportPath %>': root + '/',
+    },
+  },
+});

@@ -79,6 +79,19 @@
         "Firefox",
         "Edge"
       ]
+    },
+    {
+      "slug": "desktop-applications",
+      "name": "Desktop Applications",
+      "description": "Cross-platform native desktop starters powered by Vulpi and web frontends.",
+      "details": "Pick these when you want a native desktop app with system webview rendering, typed IPC, and deny-by-default capabilities.",
+      "labels": [
+        "Desktop",
+        "Vulpi",
+        "WebView",
+        "V",
+        "Native"
+      ]
     }
   ],
   "templates": [
@@ -255,6 +268,108 @@
         "Serverless",
         "Edge"
       ]
+    },
+    {
+      "name": "Vulpi Vite Starter",
+      "slug": "vulpi-starter",
+      "description": "Cross-platform Vulpi desktop app with React, Vite, TypeScript, typed IPC, and deny-by-default V capabilities. Reach for it when you want a native system-webview app without Electron overhead.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vite-starter",
+      "type": "vulpi",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "React",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Vanilla TS Starter",
+      "slug": "vulpi-vanilla-starter",
+      "description": "Minimal cross-platform Vulpi desktop starter in pure TypeScript + Vite with zero UI framework overhead, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vanilla-starter",
+      "type": "vulpi-vanilla",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Vanilla",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Vue Starter",
+      "slug": "vulpi-vue-starter",
+      "description": "Cross-platform Vulpi desktop starter with Vue 3, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-vue-starter",
+      "type": "vulpi-vue",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Vue",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Svelte Starter",
+      "slug": "vulpi-svelte-starter",
+      "description": "Cross-platform Vulpi desktop starter with Svelte 5, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-svelte-starter",
+      "type": "vulpi-svelte",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Svelte",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Solid Starter",
+      "slug": "vulpi-solid-starter",
+      "description": "Cross-platform Vulpi desktop starter with SolidJS, Vite, TypeScript, typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-solid-starter",
+      "type": "vulpi-solid",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "SolidJS",
+        "Vite",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
+    },
+    {
+      "name": "Vulpi Next.js Static Starter",
+      "slug": "vulpi-nextjs-starter",
+      "description": "Cross-platform Vulpi desktop starter with Next.js static export (`output: 'export'`), typed IPC, and deny-by-default V capabilities.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/templates/vulpi-nextjs-starter",
+      "type": "vulpi-nextjs",
+      "category": "desktop-applications",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "Next.js",
+        "Static Export",
+        "TypeScript",
+        "V",
+        "WebView"
+      ]
     }
   ],
   "extensions": [
@@ -265,6 +380,12 @@
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/all-github-setup",
       "type": [
         "react",
+        "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "monorepo",
         "nestjs-backend",
@@ -307,6 +428,12 @@
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/all-husky-lint-staged",
       "type": [
         "react",
+        "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "webdriverio",
         "nestjs-backend",
@@ -347,6 +474,12 @@
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/all-devcontainer",
       "type": [
         "react",
+        "vulpi",
+        "vulpi-vanilla",
+        "vulpi-vue",
+        "vulpi-svelte",
+        "vulpi-solid",
+        "vulpi-nextjs",
         "webextension-react",
         "monorepo",
         "webdriverio",
@@ -387,7 +520,10 @@
       "slug": "vitest-react-testing-library",
       "description": "Add Vitest and React Testing Library for fast Vite-native unit and integration testing in React projects.",
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/react-testing-library-with-vitest",
-      "type": "react",
+      "type": [
+        "react",
+        "vulpi"
+      ],
       "category": "Testing",
       "labels": [
         "Vitest",
@@ -462,7 +598,10 @@
       "slug": "jotai",
       "description": "Extension to add Jotai, a small and fast state management library for React",
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/react-jotai",
-      "type": "react",
+      "type": [
+        "react",
+        "vulpi"
+      ],
       "category": "State Management",
       "labels": [
         "Jotai",
@@ -636,7 +775,10 @@
       "slug": "zustand",
       "description": "Add Zustand, a small, fast and scalable state management solution with a simple API and TypeScript support.",
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/react-zustand",
-      "type": "react",
+      "type": [
+        "react",
+        "vulpi"
+      ],
       "category": "State Management",
       "labels": [
         "Zustand",
@@ -960,6 +1102,30 @@
         "Electron",
         "Vite",
         "Cross Platform"
+      ],
+      "incompatibleWith": [
+        "vulpi-desktop"
+      ]
+    },
+    {
+      "name": "Vulpi Desktop",
+      "slug": "vulpi-desktop",
+      "description": "Add a native Vulpi desktop shell (V runtime, typed IPC, deny-by-default capabilities, and @vulpi-apps/cli) to your React or Astro app.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/vulpi-desktop",
+      "type": [
+        "react",
+        "astro"
+      ],
+      "category": "Cross Platform",
+      "labels": [
+        "Vulpi",
+        "Desktop",
+        "WebView",
+        "V",
+        "Cross Platform"
+      ],
+      "incompatibleWith": [
+        "react-electron-vite"
       ]
     },
     {
@@ -967,7 +1133,10 @@
       "slug": "tailwind-css",
       "description": "Add Tailwind CSS utility-first styling with PostCSS and dark mode class strategy.",
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/react-tailwindcss",
-      "type": "react",
+      "type": [
+        "react",
+        "vulpi"
+      ],
       "category": "UI",
       "labels": [
         "React",
@@ -998,7 +1167,10 @@
       "slug": "shadcn-ui",
       "description": "Add shadcn/ui component primitives (Radix UI + Tailwind CSS) with variant-based theming utilities.",
       "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/react-shadcn",
-      "type": "react",
+      "type": [
+        "react",
+        "vulpi"
+      ],
       "category": "UI",
       "labels": [
         "React",

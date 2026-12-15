@@ -1,0 +1,27 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { invoke, isBridgeAvailable } from '@vulpi-apps/api';
+
+const name = ref('Vulpi');
+const greeting = ref('');
+
+async function handleGreet() {
+  if (!isBridgeAvailable()) {
+    greeting.value = 'Preview mode: Hello, ' + (name.value || 'Vulpi') + '!';
+    return;
+  }
+  greeting.value = await invoke<string>('app.greet', name.value);
+}
+</script>
+
+<template>
+  <main class="vulpi-vue">
+    <h1><%= projectName %></h1>
+    <p><%= appTitle %> — Vulpi + Vue 3 + Vite</p>
+    <form @submit.prevent="handleGreet">
+      <input v-model="name" type="text" aria-label="Greeting target" />
+      <button type="submit">Invoke app.greet</button>
+    </form>
+    <p v-if="greeting" role="status">{{ greeting }}</p>
+  </main>
+</template>

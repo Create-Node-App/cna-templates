@@ -1,0 +1,11 @@
+{
+  "id": "vulpi-react-tailwind",
+  "description": "Vulpi desktop app with Tailwind CSS, Zustand, Vitest, and Husky",
+  "templateDir": "vulpi-vite-starter",
+  "addons": [
+    "tailwind-css",
+    "zustand",
+    "vitest-react-testing-library",
+    "husky-lint-staged"
+  ]
+}

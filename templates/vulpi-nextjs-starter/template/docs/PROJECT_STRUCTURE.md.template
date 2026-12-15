@@ -1,0 +1,17 @@
+# Project Structure
+
+```text
+<%= projectName %>/
+├── v.mod                  # V module manifest pinning vulpi
+├── vulpi.config.json      # Window, static `out/` dir, CSP, and capability manifest
+├── next.config.mjs        # Next.js configured with `output: 'export'`
+├── main.v                 # Native Vulpi WebviewBackend entrypoint + build_app seam
+├── main_test.v            # Headless V tests using runtime.MockBackend
+├── package.json           # @vulpi-apps/{api,cli,test} + Next.js static export scripts
+├── vitest.config.ts       # Vitest + jsdom configuration
+└── <%= srcDir %>/         # Next.js App Router UI
+    └── app/
+        ├── layout.tsx
+        ├── page.tsx
+        └── page.test.tsx  # Frontend tests using @vulpi-apps/test MockBridge
+```

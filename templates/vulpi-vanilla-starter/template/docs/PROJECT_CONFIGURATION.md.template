@@ -1,0 +1,18 @@
+# Project Configuration
+
+## `vulpi.config.json`
+
+`vulpi.config.json` configures the native Vulpi shell and frontend asset delivery:
+
+- `app_id`: Reverse-DNS application identifier (`dev.vulpi.<%= projectName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'app' %>`)
+- `entry`: Canonical V entrypoint (`main.v`)
+- `distDir`: Static frontend output directory (`dist`)
+- `devUrl`: Vite HMR dev server URL (`http://127.0.0.1:5173`)
+- `windows`: Initial window title, dimensions, and `vulpi://app/index.html` URL
+- `allow`: Explicit deny-by-default IPC commands and allowed origins
+- `remote`: Remote navigation guard (`allow_remote: false`) and CSP policy
+
+## `vite.config.mts` & `vite.extensions.ts`
+
+`vite.config.mts` composes `...viteExtensionPlugins` alongside `react()` and `vulpiVitePlugin()`.
+Extensions like Tailwind CSS or StyleX append plugins to `vite.extensions.ts` without modifying `vite.config.mts`.
