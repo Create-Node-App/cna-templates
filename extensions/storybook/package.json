@@ -1,10 +1,10 @@
 {
   "name": "storybook-extension",
   "devDependencies": {
-    "@storybook/addon-links": "^10.5.3",
-    "@storybook/nextjs": "^10.5.3",
-    "@storybook/react": "^10.5.3",
-    "storybook": "^10.5.3"
+    "@storybook/addon-links": "^11.0.5",
+    "@storybook/nextjs": "^11.0.5",
+    "@storybook/react": "^11.0.5",
+    "storybook": "^11.0.5"
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",

@@ -4,9 +4,9 @@
     "@ionic/react-router": "^9.0.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.4.1",
-    "@capacitor/cli": "^8.4.1",
-    "@capacitor/core": "^8.4.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@ionic/cli": "^7.2.0"
   },
   "scripts": {
