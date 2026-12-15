@@ -15,6 +15,20 @@ npx vulpi build --profile release
 
 `npx vulpi doctor` and `npx vulpi check` run out of the box without V installed and check whether **V `0.5.3+`** and OS WebView headers are ready for native builds.
 
+## Mobile (Android & iOS)
+
+Run mobile dev builds with live LAN QR installation or package release artifacts (requires **Vulpi `0.17.0+`** and Android SDK/NDK or Xcode on macOS):
+
+```sh
+<%= runCommand %> dev:android    # Build debug APK, push via adb if attached, and show LAN QR install URL
+<%= runCommand %> dev:ios        # Build iOS Simulator app, launch Simulator, and show LAN QR install URL
+<%= runCommand %> build:android  # Release APK (target/mobile/android/)
+<%= runCommand %> build:ios-sim  # iOS Simulator .app (target/mobile/ios-sim/)
+<%= runCommand %> build:ios      # iOS .ipa package (target/mobile/ios/)
+```
+
+You can also invoke the CLI directly (for example, `npx vulpi dev --target ios` or `npx vulpi dev --target android --port 8787`).
+
 ## Documentation
 
 - [Documentation Index](./docs/README.md)

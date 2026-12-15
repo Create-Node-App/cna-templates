@@ -2,15 +2,20 @@
   "scripts": {
     "vulpi:doctor": "vulpi doctor",
     "vulpi:dev": "vulpi dev",
+    "dev:android": "vulpi dev --target android",
+    "dev:ios": "vulpi dev --target ios-sim",
     "vulpi:build": "npm run build && vulpi build --profile release",
+    "build:android": "npm run build && vulpi build --target android --profile release",
+    "build:ios": "npm run build && vulpi build --target ios --profile release",
+    "build:ios-sim": "npm run build && vulpi build --target ios-sim --profile release",
     "vulpi:check": "vulpi check",
     "vulpi:bundle": "vulpi bundle"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.16.10"
+    "@vulpi-apps/api": "^0.17.0"
   },
   "devDependencies": {
-    "@vulpi-apps/cli": "^0.16.10",
-    "@vulpi-apps/vite-plugin": "^0.16.10"
+    "@vulpi-apps/cli": "^0.17.0",
+    "@vulpi-apps/vite-plugin": "^0.17.0"
   }
 }
