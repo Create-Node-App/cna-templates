@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
+    "vulpi:doctor": "vulpi doctor",
     "vulpi:dev": "vulpi dev",
     "build": "tsc && vite build",
-    "vulpi:build": "npm run build && vulpi build",
+    "vulpi:build": "npm run build && vulpi build --profile release",
     "vulpi:check": "vulpi check",
     "vulpi:bundle": "vulpi bundle",
     "preview": "vite preview",
@@ -21,7 +22,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.14.0",
+    "@vulpi-apps/api": "^0.16.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -33,9 +34,9 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
-    "@vulpi-apps/cli": "^0.14.0",
-    "@vulpi-apps/test": "^0.14.0",
-    "@vulpi-apps/vite-plugin": "^0.14.0",
+    "@vulpi-apps/cli": "^0.16.10",
+    "@vulpi-apps/test": "^0.16.10",
+    "@vulpi-apps/vite-plugin": "^0.16.10",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import-x": "^4.17.1",

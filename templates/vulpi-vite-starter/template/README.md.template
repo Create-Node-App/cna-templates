@@ -11,18 +11,22 @@ Cross-platform native desktop application generated with [create-awesome-node-ap
 
 ## Quickstart
 
+`@vulpi-apps/cli` is installed in `devDependencies`, so no global `vulpi` binary is required:
+
 ```sh
 <%= installCommand %>
+npx vulpi doctor
 <%= runCommand %> dev
 ```
 
-To launch or build the native desktop shell (requires V toolchain and `v install` for `v.mod` dependencies):
+`npx vulpi doctor` and `npx vulpi check` run out of the box without V installed and verify whether **V `0.5.3+`** and your OS WebView headers (Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2) are ready for native builds.
+
+To launch or build the native desktop shell:
 
 ```sh
-v install
 <%= runCommand %> vulpi:check
-<%= runCommand %> vulpi:build
 <%= runCommand %> vulpi:dev
+npx vulpi build --profile release
 ```
 
 ## Scripts
@@ -30,10 +34,11 @@ v install
 | `<%= runCommand %> <script>` | Description |
 | --- | --- |
 | `dev` | Start Vite frontend dev server |
+| `vulpi:doctor` | Check Vulpi CLI, V `0.5.3+`, and OS WebView prerequisites |
 | `vulpi:dev` | Build and launch the native Vulpi desktop window |
 | `build` | Type-check and build frontend assets to `dist/` |
-| `vulpi:build` | Build frontend assets and compile the native binary |
-| `vulpi:check` | Run `v fmt -verify` and `v test` (`MockBackend`) |
+| `vulpi:build` | Build frontend assets and compile the native release binary |
+| `vulpi:check` | Run `vulpi check` (manifest, formatting, and headless `MockBackend` tests) |
 | `vulpi:bundle` | Package the desktop bundle into `target/bundle` |
 | `test` | Run Vitest unit & mock-bridge tests |
 | `lint` | Run ESLint across TypeScript/React sources |
