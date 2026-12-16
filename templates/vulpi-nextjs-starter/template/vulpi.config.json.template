@@ -37,6 +37,13 @@
   "mobile": {
     "bundle_id": "dev.vulpi.<%= projectName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'app' %>",
     "orientation": "unspecified",
+    "status_bar": {
+      "style": "light",
+      "background": "#0f172a",
+      "overlay": true,
+      "visible": true
+    },
+    "url_schemes": ["vulpi<%= projectName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'app' %>"],
     "android": {
       "min_sdk": 24,
       "target_sdk": 34,

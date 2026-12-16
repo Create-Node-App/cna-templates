@@ -31,7 +31,7 @@ npx vulpi build --profile release
 
 ## Mobile (Android & iOS)
 
-Run mobile dev builds with live LAN QR installation or package release artifacts (requires **Vulpi `0.17.0+`** and Android SDK/NDK or Xcode on macOS):
+Run mobile dev builds with live LAN QR installation or package release artifacts (requires **Vulpi `0.18.0+`** and Android SDK/NDK or Xcode on macOS). `vulpi.config.json` includes starter `mobile.status_bar` and `mobile.url_schemes` defaults, and `@vulpi-apps/api` (`0.18.0+`) provides typed `./haptics`, `./share`, `./biometrics`, `./permissions`, and `./mobile` subpaths:
 
 ```sh
 <%= runCommand %> dev:android
