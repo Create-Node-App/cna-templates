@@ -3,5 +3,5 @@ Module {
 	description: 'Vulpi desktop application scaffolded by create-awesome-node-app'
 	version: '0.1.0'
 	license: 'MIT'
-	dependencies: ['https://github.com/vulpi-apps/vulpi@v0.18.0']
+	dependencies: ['https://github.com/vulpi-apps/vulpi@v0.19.0']
 }
