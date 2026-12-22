@@ -15,7 +15,7 @@
     "@vulpi-apps/api": "^0.17.0"
   },
   "devDependencies": {
-    "@vulpi-apps/cli": "^0.17.0",
-    "@vulpi-apps/vite-plugin": "^0.17.0"
+    "@vulpi-apps/cli": "^0.20.1",
+    "@vulpi-apps/vite-plugin": "^0.20.1"
   }
 }
