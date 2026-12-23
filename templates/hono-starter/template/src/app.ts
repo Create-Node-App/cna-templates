@@ -1,8 +1,8 @@
 import { Hono } from "hono";
-import type { Env } from "./env";
-import { errorHandler } from "./middleware/error-handler";
-import { healthRoutes } from "./routes/health";
-import { rootRoutes } from "./routes/root";
+import type { Env } from "./env.js";
+import { errorHandler } from "./middleware/error-handler.js";
+import { healthRoutes } from "./routes/health.js";
+import { rootRoutes } from "./routes/root.js";
 
 export function createApp(env: Env) {
   const app = new Hono();
