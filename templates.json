@@ -1000,6 +1000,21 @@
       ]
     },
     {
+      "name": "SQLite CSV worker",
+      "slug": "hono-csv-worker",
+      "description": "Return a receipt from a Hono route, then build the CSV in a separate Node process on the same machine. Requires Node 24.20+.",
+      "url": "https://github.com/Create-Node-App/cna-templates/tree/main/extensions/hono-csv-worker",
+      "type": "hono",
+      "category": "Database",
+      "labels": [
+        "Hono",
+        "Node.js",
+        "SQLite",
+        "Background jobs",
+        "CSV"
+      ]
+    },
+    {
       "name": "Drizzle ORM SQLite",
       "slug": "drizzle-orm-sqlite",
       "description": "Add Drizzle ORM with SQLite to your NestJS API with TypeScript support and best practices for database operations.",
