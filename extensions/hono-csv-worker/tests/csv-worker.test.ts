@@ -99,4 +99,23 @@ it('recovers a lost response after an API restart and runs a separate CSV worker
   assert.notEqual(other.sha256, receipt.sha256);
   assert.deepEqual(await (await as('bob')('november')).json(), other);
   assert.deepEqual(await (await as('alice')('november')).json(), receipt);
+
+  // A stored CSV can change without changing length. Do not serve it or run the job again.
+  const db = new DatabaseSync(join(cwd, '.csv-exports/exports.sqlite'));
+  try {
+    db.prepare("UPDATE exports SET csv = 'X' || substr(csv, 2) WHERE owner = ? AND id = ?").run(
+      'alice',
+      'november',
+    );
+  } finally {
+    db.close();
+  }
+  const damaged = await as('alice')('november/csv');
+  assert.equal(damaged.status, 500);
+  assert.equal(damaged.headers.has('Content-Disposition'), false);
+  assert.deepEqual(await damaged.json(), {
+    error: { code: 'INVALID_EXPORT', message: 'Could not verify the saved file.' },
+  });
+  assert.equal((await as('bob')('november/csv')).status, 200);
+  assert.deepEqual(workNext(), { status: 'idle' });
 });

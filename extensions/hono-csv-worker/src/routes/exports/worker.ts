@@ -11,6 +11,8 @@ function buildExport(month: string) {
   return { csv: lines.join('\n') + '\n', rows: lines.length - 1 };
 }
 
+const digest = (csv: string) => createHash('sha256').update(csv).digest('hex');
+
 const directory = '.csv-exports';
 const filename = 'exports.sqlite';
 
@@ -50,8 +52,17 @@ export class CsvExports {
   }
 
   csv(owner: string, id: string) {
-    return this.db.prepare('SELECT csv FROM exports WHERE owner = ? AND id = ?').get(owner, id)
-      ?.csv as string | null | undefined;
+    // Read the file and its receipt from the same SQLite snapshot.
+    const saved = this.db
+      .prepare('SELECT csv, bytes, sha256 FROM exports WHERE owner = ? AND id = ?')
+      .get(owner, id);
+    if (!saved) return;
+    const { csv, bytes, sha256 } = saved;
+    if (csv === null && bytes === null && sha256 === null) return { status: 'pending' } as const;
+    if (typeof csv !== 'string' || Buffer.byteLength(csv) !== bytes || digest(csv) !== sha256) {
+      return { status: 'invalid' } as const;
+    }
+    return { status: 'succeeded', csv } as const;
   }
 
   workNext() {
@@ -63,7 +74,7 @@ export class CsvExports {
     // No transaction during the calculation. If workers race, only the first commit wins.
     const { owner, id, month } = job;
     const { csv, rows } = buildExport(month);
-    const sha256 = createHash('sha256').update(csv).digest('hex');
+    const sha256 = digest(csv);
     this.db
       .prepare(
         `UPDATE exports SET rows = ?, bytes = ?, sha256 = ?, csv = ?

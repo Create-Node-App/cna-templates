@@ -57,12 +57,18 @@ export function exportRoutes(queue: CsvExports, ownerFromSession: OwnerFromSessi
   });
 
   api.get('/:id/csv', (c) => {
-    const csv = queue.csv(c.get('exportOwner'), c.req.param('id'));
-    if (csv === undefined) return c.json(missing, 404);
-    if (csv === null) return c.json({ status: 'pending' }, 202);
+    const file = queue.csv(c.get('exportOwner'), c.req.param('id'));
+    if (!file) return c.json(missing, 404);
+    if (file.status === 'pending') return c.json(file, 202);
+    if (file.status === 'invalid') {
+      return c.json(
+        { error: { code: 'INVALID_EXPORT', message: 'Could not verify the saved file.' } },
+        500,
+      );
+    }
     c.header('Content-Type', 'text/csv; charset=utf-8');
     c.header('Content-Disposition', 'attachment; filename="export.csv"');
-    return c.body(csv);
+    return c.body(file.csv);
   });
 
   return api;

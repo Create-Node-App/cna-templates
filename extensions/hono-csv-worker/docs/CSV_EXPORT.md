@@ -44,6 +44,9 @@ the route.
 3. Read `GET /exports/november` for the status, row count, byte count and
    SHA-256 digest. Fetch `GET /exports/november/csv` for the finished file.
    The download returns `202` while pending. Other accounts get `404`.
+   Before sending the CSV, the route checks its byte count and digest against
+   the saved receipt. If it returns `500 INVALID_EXPORT`, keep the original
+   ID and check the stored file and receipt before using the report.
 
 ## Limits
 
