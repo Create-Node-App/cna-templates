@@ -27,8 +27,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.19.0",
-    "solid-js": "^1.9.21"
+    "@vulpi-apps/api": "^0.25.0",
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
