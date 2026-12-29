@@ -12,7 +12,7 @@
     "vulpi:bundle": "vulpi bundle"
   },
   "dependencies": {
-    "@vulpi-apps/api": "^0.17.0"
+    "@vulpi-apps/api": "^0.25.0"
   },
   "devDependencies": {
     "@vulpi-apps/cli": "^0.17.0",
